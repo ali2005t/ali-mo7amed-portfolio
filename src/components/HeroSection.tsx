@@ -221,7 +221,15 @@ export default function HeroSection() {
                   fill
                   sizes="(max-width: 640px) 240px, 288px"
                   priority
-                  className="hologram-portrait__image object-cover object-top scale-105"
+                  className="hologram-portrait__image hologram-portrait__human object-cover object-top scale-105"
+                />
+                <Image
+                  src="/images/android-hologram.png"
+                  alt=""
+                  fill
+                  sizes="(max-width: 640px) 240px, 288px"
+                  aria-hidden="true"
+                  className="hologram-portrait__image hologram-portrait__android object-cover object-top scale-105"
                 />
                 <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#040711]/85 to-transparent" />
               </motion.div>

@@ -141,7 +141,12 @@
 }
 
 .hologram-portrait__image {
-  transition: filter 300ms ease, transform 450ms ease;
+  transition: filter 300ms ease, transform 450ms ease, opacity 450ms ease;
+}
+
+.hologram-portrait__android {
+  opacity: 0;
+  filter: saturate(1.2) hue-rotate(155deg) contrast(1.12) brightness(0.9);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -153,6 +158,16 @@
   .hologram-portrait:hover .hologram-portrait__image {
     filter: saturate(0.72) hue-rotate(145deg) contrast(1.12) brightness(1.08);
     transform: scale(1.08) translateX(2px);
+  }
+
+  .hologram-portrait:hover .hologram-portrait__human {
+    opacity: 0;
+  }
+
+  .hologram-portrait:hover .hologram-portrait__android {
+    opacity: 1;
+    filter: saturate(1.2) hue-rotate(155deg) contrast(1.12) brightness(0.95);
+    transform: scale(1.08) translateX(-2px);
   }
 
   .hologram-portrait:hover::before {
