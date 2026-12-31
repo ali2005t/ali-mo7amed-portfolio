@@ -146,7 +146,18 @@
 
 .hologram-portrait__android {
   opacity: 0;
-  filter: saturate(1.2) hue-rotate(155deg) contrast(1.12) brightness(0.9);
+  filter: saturate(1.06) contrast(1.04) brightness(1.02);
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(
+    circle 34% at var(--hologram-x, 50%) var(--hologram-y, 50%),
+    #000 0 46%,
+    transparent 82%
+  );
+  mask-image: radial-gradient(
+    circle 34% at var(--hologram-x, 50%) var(--hologram-y, 50%),
+    #000 0 46%,
+    transparent 82%
+  );
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -155,24 +166,12 @@
     box-shadow: 0 0 62px rgba(56, 189, 248, 0.62);
   }
 
-  .hologram-portrait:hover .hologram-portrait__image {
-    filter: saturate(0.72) hue-rotate(145deg) contrast(1.12) brightness(1.08);
-    transform: scale(1.08) translateX(2px);
-  }
-
-  .hologram-portrait:hover .hologram-portrait__human {
-    opacity: 0;
-  }
-
   .hologram-portrait:hover .hologram-portrait__android {
     opacity: 1;
-    filter: saturate(1.2) hue-rotate(155deg) contrast(1.12) brightness(0.95);
-    transform: scale(1.08) translateX(-2px);
   }
 
   .hologram-portrait:hover::before {
-    opacity: 0.58;
-    animation: hologram-flicker 220ms steps(2, end) infinite;
+    opacity: 0.28;
   }
 
   .hologram-portrait:hover::after {

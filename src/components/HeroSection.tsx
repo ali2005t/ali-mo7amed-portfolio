@@ -213,6 +213,13 @@ export default function HeroSection() {
               <motion.div
                 whileHover={{ scale: 1.03 }}
                 transition={{ type: "spring", stiffness: 260, damping: 20 }}
+                onPointerMove={(event) => {
+                  const bounds = event.currentTarget.getBoundingClientRect();
+                  const x = ((event.clientX - bounds.left) / bounds.width) * 100;
+                  const y = ((event.clientY - bounds.top) / bounds.height) * 100;
+                  event.currentTarget.style.setProperty("--hologram-x", `${x}%`);
+                  event.currentTarget.style.setProperty("--hologram-y", `${y}%`);
+                }}
                 className="hologram-portrait relative w-60 h-60 sm:w-72 sm:h-72 rounded-full overflow-hidden border-2 border-sky-300/60 shadow-[0_0_50px_rgba(14,165,233,0.4)] bg-[#040711]"
               >
                 <Image
