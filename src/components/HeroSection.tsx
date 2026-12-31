@@ -219,6 +219,20 @@ export default function HeroSection() {
                   event.currentTarget.style.setProperty("--hologram-x", `${x}%`);
                   event.currentTarget.style.setProperty("--hologram-y", `${y}%`);
                 }}
+                onPointerDown={(event) => {
+                  if (event.pointerType === "touch") {
+                    event.currentTarget.dataset.touching = "true";
+                  }
+                }}
+                onPointerUp={(event) => {
+                  delete event.currentTarget.dataset.touching;
+                }}
+                onPointerCancel={(event) => {
+                  delete event.currentTarget.dataset.touching;
+                }}
+                onPointerLeave={(event) => {
+                  delete event.currentTarget.dataset.touching;
+                }}
                 className="hologram-portrait relative w-60 h-60 sm:w-72 sm:h-72 rounded-full overflow-hidden border-2 border-sky-300/60 shadow-[0_0_50px_rgba(14,165,233,0.4)] bg-[#040711]"
               >
                 <Image
