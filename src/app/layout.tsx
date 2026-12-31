@@ -33,7 +33,14 @@ const caveat = Caveat({
   weight: ["600", "700"],
 });
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://ali-mo7amed-portfolio.vercel.app";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: "/",
+  },
   title: {
     default: "Ali Mohamed Ali | علي محمد علي (ابن حلوان) — Programmer & Designer",
     template: "%s | Ali Mohamed Ali",
@@ -65,7 +72,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    type: "profile",
+    type: "website",
+    url: SITE_URL,
     locale: "ar_EG",
     alternateLocale: ["en_US"],
     title: "Ali Mohamed Ali | علي محمد علي (ابن حلوان) — Programmer & Designer",
