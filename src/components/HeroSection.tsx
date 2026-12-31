@@ -11,7 +11,6 @@ import {
   Send,
   Download,
 } from "lucide-react";
-import Link from "next/link";
 import { HERO_SKILLS, PROFILE, UI_TEXT } from "@/data/portfolio";
 import { useLanguage } from "@/context/LanguageContext";
 import { useAliAge } from "@/hooks/useAliAge";
@@ -187,14 +186,14 @@ export default function HeroSection() {
                     <ChevronRight className="w-3 h-3 text-white rtl:rotate-180" />
                   </span>
                 </button>
-                <Link
+                <a
                   href="/cv.pdf"
                   download="Ali-Mohamed-Ali-CV.pdf"
                   className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-500/10 border border-red-400/40 text-xs font-semibold text-red-100 hover:bg-red-500/20 hover:border-red-300/70 transition-all"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>{lang === "en" ? "Download CV" : "تحميل السيرة الذاتية"}</span>
-                </Link>
+                </a>
               </div>
             </motion.div>
           </motion.div>
