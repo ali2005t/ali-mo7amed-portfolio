@@ -206,7 +206,7 @@ export default function HeroSection() {
             transition={{ duration: 0.95, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-4 flex flex-col items-center justify-center relative py-4"
           >
-            <div className="relative w-72 h-72 sm:w-88 sm:h-88 flex items-center justify-center">
+            <div className="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-72 lg:h-72 xl:w-88 xl:h-88 flex items-center justify-center">
               <div className="absolute inset-0 rounded-full border-2 border-dashed border-sky-400/45 animate-spin-slow shadow-[0_0_45px_rgba(14,165,233,0.3)]" />
               <div className="absolute inset-3 rounded-full border-2 border-t-red-500 border-r-orange-400/80 border-b-sky-400/70 border-l-transparent animate-spin-reverse shadow-[0_0_35px_rgba(239,68,68,0.3)]" />
               <div className="absolute inset-6 rounded-full bg-gradient-to-tr from-sky-500/25 via-transparent to-orange-500/25 blur-md" />
@@ -390,7 +390,7 @@ export default function HeroSection() {
 
       {/* Bottom Hero Bar */}
       <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 mt-10 flex flex-col md:flex-row items-center justify-between gap-6">
-        <div className="cyber-card rounded-full px-5 py-2.5 flex items-center gap-4">
+        <div className="cyber-card w-full sm:w-auto max-w-full rounded-2xl sm:rounded-full px-4 sm:px-5 py-3 sm:py-2.5 flex flex-wrap justify-center sm:justify-start items-center gap-3 sm:gap-4">
           <button
             onClick={() => scrollTo("contact")}
             className="flex items-center gap-2.5 text-start group cursor-pointer"
@@ -408,7 +408,7 @@ export default function HeroSection() {
             </div>
           </button>
 
-          <div className="h-7 w-px bg-sky-400/25" />
+          <div className="hidden sm:block h-7 w-px bg-sky-400/25" />
 
           <div className="flex items-center gap-2">
             {SOCIAL_LINKS.map(({ svg, color, label, href }) => {

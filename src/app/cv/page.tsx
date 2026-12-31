@@ -21,10 +21,10 @@ export default function CVPage() {
   return (
     <div className="min-h-screen bg-[#e8eef7] text-slate-900 py-8 px-4 sm:px-6 print:bg-white print:p-0">
       {/* Top Action Bar (Hidden in PDF Print) */}
-      <div className="max-w-5xl mx-auto mb-6 flex items-center justify-between gap-4 print:hidden">
+      <div className="max-w-5xl mx-auto mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 print:hidden">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-300 text-slate-700 text-xs sm:text-sm font-semibold hover:bg-slate-100 transition-colors shadow-sm"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-300 text-slate-700 text-xs sm:text-sm font-semibold hover:bg-slate-100 transition-colors shadow-sm"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Portfolio</span>
@@ -32,7 +32,7 @@ export default function CVPage() {
 
         <button
           onClick={() => window.print()}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1e3a8a] text-white text-xs sm:text-sm font-semibold hover:bg-[#1d4ed8] transition-colors shadow-md cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#1e3a8a] text-white text-xs sm:text-sm font-semibold hover:bg-[#1d4ed8] transition-colors shadow-md cursor-pointer"
         >
           <Printer className="w-4 h-4" />
           <span>Download / Print PDF</span>
@@ -42,9 +42,9 @@ export default function CVPage() {
       {/* A4 CV Sheet */}
       <article className="max-w-5xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200 print:shadow-none print:border-0 print:rounded-none">
         {/* HEADER */}
-        <header className="px-6 sm:px-10 py-7 border-b-2 border-[#1e3a8a]/25 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="flex items-center gap-5">
-            <div className="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-full overflow-hidden border-4 border-[#2563eb]/30 shadow-md">
+        <header className="px-4 sm:px-10 py-7 border-b-2 border-[#1e3a8a]/25 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="flex items-center gap-3 sm:gap-5">
+            <div className="relative w-20 h-20 sm:w-28 sm:h-28 shrink-0 rounded-full overflow-hidden border-4 border-[#2563eb]/30 shadow-md">
               <Image
                 src="/images/me.jpeg"
                 alt="Ali Mohamed Ali"
@@ -55,7 +55,7 @@ export default function CVPage() {
               />
             </div>
             <div>
-              <h1 className="text-2xl sm:text-4xl font-extrabold text-[#0f172a] tracking-tight">
+              <h1 className="text-xl sm:text-4xl font-extrabold text-[#0f172a] tracking-tight">
                 Ali Mohamed Ali
               </h1>
               <div className="text-base sm:text-lg font-bold text-[#1e40af] mt-0.5">

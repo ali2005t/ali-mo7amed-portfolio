@@ -76,7 +76,7 @@ export default function Navbar() {
           : "py-4"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-2 sm:gap-4">
         {/* Personal Brand Logo: Ali Mohamed Ali */}
         <a
           href="#home"
@@ -103,14 +103,14 @@ export default function Navbar() {
             <div className="font-display font-bold text-sm sm:text-base tracking-wide text-white group-hover:text-sky-300 transition-colors">
               {PROFILE.shortName[lang]}
             </div>
-            <div className="text-[10px] tracking-[0.14em] uppercase text-slate-400">
+            <div className="hidden sm:block text-[10px] tracking-[0.14em] uppercase text-slate-400">
               {PROFILE.role[lang]}
             </div>
           </div>
         </a>
 
         {/* Center Floating Pill Navbar (Desktop) */}
-        <nav className="hidden lg:flex items-center gap-1 px-2 py-1.5 rounded-full bg-[#071127]/75 backdrop-blur-xl border border-sky-400/30 shadow-[0_0_30px_rgba(14,165,233,0.18)]">
+        <nav className="hidden xl:flex items-center gap-1 px-2 py-1.5 rounded-full bg-[#071127]/75 backdrop-blur-xl border border-sky-400/30 shadow-[0_0_30px_rgba(14,165,233,0.18)]">
           {NAV_IDS.map((item) => {
             const Icon = item.icon;
             const isActive = active === item.id;
@@ -141,7 +141,7 @@ export default function Navbar() {
           <button
             onClick={toggleLang}
             aria-label="Switch Language"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#071127]/85 border border-sky-400/40 text-xs font-semibold text-sky-200 hover:border-red-400/70 hover:text-white transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2 sm:px-3.5 py-2 rounded-full bg-[#071127]/85 border border-sky-400/40 text-xs font-semibold text-sky-200 hover:border-red-400/70 hover:text-white transition-all cursor-pointer"
           >
             <Languages className="w-3.5 h-3.5 text-sky-400" />
             <span>{lang === "en" ? "عربي" : "EN"}</span>
@@ -158,7 +158,7 @@ export default function Navbar() {
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle Menu"
-            className="lg:hidden p-2.5 rounded-xl bg-[#071127]/80 border border-sky-400/35 text-slate-200 hover:text-sky-300 cursor-pointer"
+            className="xl:hidden p-2.5 rounded-xl bg-[#071127]/80 border border-sky-400/35 text-slate-200 hover:text-sky-300 cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -172,7 +172,7 @@ export default function Navbar() {
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
-            className="lg:hidden mx-4 mt-3 p-3 rounded-2xl cyber-card grid grid-cols-2 gap-2"
+            className="xl:hidden mx-4 mt-3 p-3 rounded-2xl cyber-card grid grid-cols-2 gap-2"
           >
             {NAV_IDS.map((item) => {
               const Icon = item.icon;
