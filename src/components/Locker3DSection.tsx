@@ -359,7 +359,7 @@ const PHOTO_CAT_LABELS: Record<PhotoCategory, { en: string; ar: string }> = {
 export default function Locker3DSection() {
   const { lang } = useLanguage();
   const aliAge = useAliAge();
-  const [doorsOpen, setDoorsOpen] = useState(true);
+  const [doorsOpen, setDoorsOpen] = useState(false);
   const [activeModal, setActiveModal] = useState<ModalKind>(null);
   const [photos, setPhotos] = useState<PhotoFile[]>([]);
   const [photoFilter, setPhotoFilter] = useState<PhotoCategory>("all");
