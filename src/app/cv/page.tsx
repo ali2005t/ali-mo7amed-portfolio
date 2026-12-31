@@ -46,7 +46,7 @@ export default function CVPage() {
           <div className="flex items-center gap-3 sm:gap-5">
             <div className="relative w-20 h-20 sm:w-28 sm:h-28 shrink-0 rounded-full overflow-hidden border-4 border-[#2563eb]/30 shadow-md">
               <Image
-                src="/images/me.jpeg"
+                src="/images/ali-profile.png"
                 alt="Ali Mohamed Ali"
                 fill
                 sizes="112px"

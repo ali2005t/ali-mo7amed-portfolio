@@ -57,7 +57,7 @@ export const PROFILE = {
   },
   email: "ali.mo7amed.dev@gmail.com",
   location: { en: "Cairo, Egypt", ar: "القاهرة، مصر" },
-  photo: "/images/me.jpeg",
+  photo: "/images/ali-profile.png",
 };
 
 export const HERO_SKILLS: SkillItem[] = [

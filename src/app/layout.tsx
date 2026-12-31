@@ -82,7 +82,7 @@ export const metadata: Metadata = {
     siteName: "Ali Mohamed Ali Portfolio",
     images: [
       {
-        url: "/images/me.jpeg",
+        url: "/images/ali-profile.png",
         width: 1200,
         height: 1200,
         alt: "Ali Mohamed Ali — ابن حلوان",
@@ -94,7 +94,7 @@ export const metadata: Metadata = {
     title: "Ali Mohamed Ali | علي محمد علي (ابن حلوان)",
     description:
       "Full Stack Developer & Designer — C#, .NET, React, Next.js, Firebase.",
-    images: ["/images/me.jpeg"],
+    images: ["/images/ali-profile.png"],
   },
 };
 
