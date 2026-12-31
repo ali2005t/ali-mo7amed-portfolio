@@ -10,12 +10,10 @@ import {
   Shield,
   X,
   ZoomIn,
-  CheckCircle2,
   DoorOpen,
   DoorClosed,
   MapPin,
   FolderOpen,
-  MessageCircle,
   Calendar,
   Camera,
   Compass,
@@ -24,7 +22,6 @@ import {
   Crown,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import { useAliAge } from "@/hooks/useAliAge";
 
 interface PhotoFile {
   name: string;
@@ -117,6 +114,7 @@ function Folder3DCard({
   onClick,
   photoCount,
   previewPhotos,
+  isOpen,
   index = 0,
 }: {
   item: FolderItemConfig;
@@ -124,26 +122,38 @@ function Folder3DCard({
   onClick: () => void;
   photoCount?: number;
   previewPhotos?: PhotoFile[];
+  isOpen: boolean;
   index?: number;
 }) {
   const Icon = item.icon;
   const isRed = item.theme === "red";
-  const fromX = index % 3 === 0 ? -45 : index % 3 === 2 ? 45 : 0;
+  const entryPose = [
+    { x: -90, y: 0, rotateX: 0, rotateY: -28 },
+    { x: 0, y: -72, rotateX: 24, rotateY: 0 },
+    { x: 90, y: 0, rotateX: 0, rotateY: 28 },
+    { x: 0, y: 72, rotateX: -24, rotateY: 0 },
+  ][index % 4];
 
   return (
     <motion.button
-      initial={{ opacity: 0, y: 45, x: fromX, scale: 0.78, rotateX: 18 }}
-      whileInView={{ opacity: 1, y: 0, x: 0, scale: 1, rotateX: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
+      initial={{ opacity: 0, ...entryPose, scale: 0.72 }}
+      animate={
+        isOpen
+          ? { opacity: 1, x: 0, y: 0, scale: 1, rotateX: 0, rotateY: 0 }
+          : { opacity: 0, ...entryPose, scale: 0.72 }
+      }
       transition={{
         type: "spring",
         stiffness: 170,
         damping: 18,
-        delay: 0.12 + index * 0.1,
+        delay: isOpen ? 0.12 + index * 0.12 : 0,
       }}
-      whileHover={{ y: -8, scale: 1.05 }}
+      whileHover={isOpen ? { y: -8, scale: 1.05 } : undefined}
+      disabled={!isOpen}
       onClick={onClick}
-      className="p-4 flex flex-col items-center text-center cursor-pointer group bg-transparent border-0"
+      className={`p-4 flex flex-col items-center text-center group bg-transparent border-0 ${
+        isOpen ? "cursor-pointer" : "pointer-events-none"
+      }`}
       style={{ perspective: "900px" }}
     >
       <div className="relative w-32 h-32 mb-2 flex items-end justify-center pb-3">
@@ -358,7 +368,6 @@ const PHOTO_CAT_LABELS: Record<PhotoCategory, { en: string; ar: string }> = {
 
 export default function Locker3DSection() {
   const { lang } = useLanguage();
-  const aliAge = useAliAge();
   const [doorsOpen, setDoorsOpen] = useState(false);
   const [activeModal, setActiveModal] = useState<ModalKind>(null);
   const [photos, setPhotos] = useState<PhotoFile[]>([]);
@@ -547,6 +556,7 @@ export default function Locker3DSection() {
                       item={folder}
                       lang={lang}
                       index={idx}
+                      isOpen={doorsOpen}
                       photoCount={photos.length}
                       previewPhotos={photos.slice(0, 3)}
                       onClick={() => setActiveModal(folder.id)}
@@ -572,6 +582,7 @@ export default function Locker3DSection() {
                     item={folder}
                     lang={lang}
                     index={idx + 3}
+                    isOpen={doorsOpen}
                     onClick={() => setActiveModal(folder.id)}
                   />
                 ))}

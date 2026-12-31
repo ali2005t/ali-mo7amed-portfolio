@@ -214,7 +214,7 @@ export default function HeroSection() {
               <motion.div
                 whileHover={{ scale: 1.03 }}
                 transition={{ type: "spring", stiffness: 260, damping: 20 }}
-                className="relative w-60 h-60 sm:w-72 sm:h-72 rounded-full overflow-hidden border-2 border-sky-300/60 shadow-[0_0_50px_rgba(14,165,233,0.4)] bg-[#040711]"
+                className="hologram-portrait relative w-60 h-60 sm:w-72 sm:h-72 rounded-full overflow-hidden border-2 border-sky-300/60 shadow-[0_0_50px_rgba(14,165,233,0.4)] bg-[#040711]"
               >
                 <Image
                   src={PROFILE.photo}
@@ -222,7 +222,7 @@ export default function HeroSection() {
                   fill
                   sizes="(max-width: 640px) 240px, 288px"
                   priority
-                  className="object-cover object-top scale-105"
+                  className="hologram-portrait__image object-cover object-top scale-105"
                 />
                 <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#040711]/85 to-transparent" />
               </motion.div>

@@ -97,3 +97,105 @@
 .animate-spin-reverse {
   animation: spin-reverse 12s linear infinite;
 }
+
+.hologram-portrait {
+  isolation: isolate;
+  transition: box-shadow 300ms ease, border-color 300ms ease;
+}
+
+.hologram-portrait::before,
+.hologram-portrait::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.hologram-portrait::before {
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(56, 189, 248, 0.2) 0,
+    rgba(56, 189, 248, 0.2) 1px,
+    transparent 1px,
+    transparent 6px
+  );
+  mix-blend-mode: screen;
+}
+
+.hologram-portrait::after {
+  left: 0;
+  right: 0;
+  top: -25%;
+  height: 16%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(56, 189, 248, 0.1) 15%,
+    rgba(125, 211, 252, 0.85) 50%,
+    rgba(56, 189, 248, 0.1) 85%,
+    transparent
+  );
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.65);
+}
+
+.hologram-portrait__image {
+  transition: filter 300ms ease, transform 450ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hologram-portrait:hover {
+    border-color: rgba(125, 211, 252, 0.95);
+    box-shadow: 0 0 62px rgba(56, 189, 248, 0.62);
+  }
+
+  .hologram-portrait:hover .hologram-portrait__image {
+    filter: saturate(0.72) hue-rotate(145deg) contrast(1.12) brightness(1.08);
+    transform: scale(1.08) translateX(2px);
+  }
+
+  .hologram-portrait:hover::before {
+    opacity: 0.58;
+    animation: hologram-flicker 220ms steps(2, end) infinite;
+  }
+
+  .hologram-portrait:hover::after {
+    opacity: 0.95;
+    animation: hologram-scan 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes hologram-scan {
+  from {
+    top: -25%;
+  }
+  to {
+    top: 115%;
+  }
+}
+
+@keyframes hologram-flicker {
+  0%,
+  100% {
+    clip-path: inset(0 0 0 0);
+    transform: translateX(0);
+  }
+  35% {
+    clip-path: inset(18% 0 68% 0);
+    transform: translateX(2px);
+  }
+  70% {
+    clip-path: inset(62% 0 22% 0);
+    transform: translateX(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hologram-portrait::before,
+  .hologram-portrait::after,
+  .hologram-portrait__image {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
