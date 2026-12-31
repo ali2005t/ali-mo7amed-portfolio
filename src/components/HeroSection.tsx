@@ -211,7 +211,6 @@ export default function HeroSection() {
               <div className="absolute inset-6 rounded-full bg-gradient-to-tr from-sky-500/25 via-transparent to-orange-500/25 blur-md" />
 
               <motion.div
-                whileHover={{ scale: 1.03 }}
                 transition={{ type: "spring", stiffness: 260, damping: 20 }}
                 onPointerMove={(event) => {
                   const bounds = event.currentTarget.getBoundingClientRect();
@@ -228,7 +227,7 @@ export default function HeroSection() {
                   fill
                   sizes="(max-width: 640px) 240px, 288px"
                   priority
-                  className="hologram-portrait__image hologram-portrait__human object-cover object-top scale-105"
+                  className="hologram-portrait__image hologram-portrait__human object-cover object-top"
                 />
                 <Image
                   src="/images/android-hologram.png"
@@ -236,7 +235,7 @@ export default function HeroSection() {
                   fill
                   sizes="(max-width: 640px) 240px, 288px"
                   aria-hidden="true"
-                  className="hologram-portrait__image hologram-portrait__android object-cover object-top scale-105"
+                  className="hologram-portrait__image hologram-portrait__android object-cover object-top"
                 />
                 <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#040711]/85 to-transparent" />
               </motion.div>
