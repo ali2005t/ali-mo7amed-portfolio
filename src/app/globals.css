@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-orbitron), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-signature: var(--font-caveat), cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #040711;
+    color: #f1f5f9;
+  }
+
+  html[lang="ar"] body {
+    font-family: var(--font-playpen-arabic), var(--font-jakarta), sans-serif;
+  }
+
+  html[lang="ar"] .font-display {
+    font-family: var(--font-playpen-arabic), var(--font-vibes-arabic), sans-serif;
+    letter-spacing: 0 !important;
+  }
+
+  html[lang="ar"] .font-signature {
+    font-family: var(--font-vibes-arabic), var(--font-playpen-arabic), cursive;
+  }
+}
+
+/* Custom Cyber Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #040711;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #0ea5e9, #ef4444);
+  border-radius: 9999px;
+}
+
+/* Futuristic Cyber Glass Card */
+.cyber-card {
+  position: relative;
+  background: linear-gradient(145deg, rgba(10, 20, 48, 0.72), rgba(5, 10, 24, 0.85));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  box-shadow:
+    0 0 25px rgba(14, 165, 233, 0.14),
+    inset 0 0 20px rgba(56, 189, 248, 0.06);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.cyber-card:hover {
+  border-color: rgba(56, 189, 248, 0.7);
+  box-shadow:
+    0 0 35px rgba(14, 165, 233, 0.28),
+    inset 0 0 24px rgba(56, 189, 248, 0.12);
+}
+
+/* Subtle perspective cyber grid */
+.cyber-grid {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Portal Ring Animations */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 16s linear infinite;
+}
+
+.animate-spin-reverse {
+  animation: spin-reverse 12s linear infinite;
+}
