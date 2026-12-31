@@ -485,8 +485,8 @@ export default function Locker3DSection() {
               </>
             ) : (
               <>
-                دولاب <span className="text-sky-400">علي</span> و
-                <span className="text-red-500">عالمه</span>
+                <span className="text-sky-400">دولابي</span>{" "}
+                <span className="text-red-500">وعالمي</span>
               </>
             )}
           </h2>
