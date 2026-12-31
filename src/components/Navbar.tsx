@@ -12,9 +12,7 @@ import {
   Menu,
   X,
   Languages,
-  FileText,
 } from "lucide-react";
-import Link from "next/link";
 import { PROFILE, UI_TEXT } from "@/data/portfolio";
 import { useLanguage } from "@/context/LanguageContext";
 import { zoomToSection } from "@/utils/zoomToSection";
@@ -136,14 +134,6 @@ export default function Navbar() {
               </button>
             );
           })}
-          <Link
-            href="/cv.pdf"
-            download="Ali-Mohamed-Ali-CV.pdf"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-red-400/45 bg-red-500/10 text-xs font-semibold text-red-200 hover:bg-red-500/20 hover:text-white transition-all"
-          >
-            <FileText className="w-3.5 h-3.5" />
-            <span>{lang === "en" ? "CV" : "السيرة الذاتية"}</span>
-          </Link>
         </nav>
 
         {/* Right Controls: Language Switcher + Available Badge + Mobile Toggle */}
@@ -202,15 +192,6 @@ export default function Navbar() {
                 </button>
               );
             })}
-            <Link
-              href="/cv.pdf"
-              download="Ali-Mohamed-Ali-CV.pdf"
-              onClick={() => setMobileOpen(false)}
-              className="flex items-center gap-2 px-3 py-2.5 rounded-xl text-sm font-medium text-red-200 hover:bg-red-500/10 border border-red-400/25"
-            >
-              <FileText className="w-4 h-4 text-red-300" />
-              {lang === "en" ? "CV" : "السيرة الذاتية"}
-            </Link>
           </motion.div>
         )}
       </AnimatePresence>

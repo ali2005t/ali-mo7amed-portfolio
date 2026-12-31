@@ -9,8 +9,9 @@ import {
   Trophy,
   User,
   Send,
-  MessageCircle,
+  Download,
 } from "lucide-react";
+import Link from "next/link";
 import { HERO_SKILLS, PROFILE, UI_TEXT } from "@/data/portfolio";
 import { useLanguage } from "@/context/LanguageContext";
 import { useAliAge } from "@/hooks/useAliAge";
@@ -176,15 +177,25 @@ export default function HeroSection() {
               <p className="text-sm text-slate-300 leading-relaxed">
                 {PROFILE.bio[lang]}
               </p>
-              <button
-                onClick={() => scrollTo("projects")}
-                className="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#091533] border border-sky-400/40 text-xs font-semibold text-white hover:border-red-400/70 hover:shadow-[0_0_16px_rgba(239,68,68,0.35)] transition-all cursor-pointer"
-              >
-                <span>{t.hero.learnMore}</span>
-                <span className="w-4 h-4 rounded-full bg-red-500 flex items-center justify-center">
-                  <ChevronRight className="w-3 h-3 text-white rtl:rotate-180" />
-                </span>
-              </button>
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                <button
+                  onClick={() => scrollTo("projects")}
+                  className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#091533] border border-sky-400/40 text-xs font-semibold text-white hover:border-red-400/70 hover:shadow-[0_0_16px_rgba(239,68,68,0.35)] transition-all cursor-pointer"
+                >
+                  <span>{t.hero.learnMore}</span>
+                  <span className="w-4 h-4 rounded-full bg-red-500 flex items-center justify-center">
+                    <ChevronRight className="w-3 h-3 text-white rtl:rotate-180" />
+                  </span>
+                </button>
+                <Link
+                  href="/cv.pdf"
+                  download="Ali-Mohamed-Ali-CV.pdf"
+                  className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-500/10 border border-red-400/40 text-xs font-semibold text-red-100 hover:bg-red-500/20 hover:border-red-300/70 transition-all"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>{lang === "en" ? "Download CV" : "تحميل السيرة الذاتية"}</span>
+                </Link>
+              </div>
             </motion.div>
           </motion.div>
 
