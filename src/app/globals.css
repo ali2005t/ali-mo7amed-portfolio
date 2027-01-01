@@ -111,13 +111,14 @@
   opacity: 0;
   filter: saturate(1.06) contrast(1.04) brightness(1.02);
   mix-blend-mode: screen;
+  clip-path: circle(28% at var(--hologram-x, 50%) var(--hologram-y, 50%));
   -webkit-mask-image: radial-gradient(
-    circle 25% at var(--hologram-x, 50%) var(--hologram-y, 50%),
+    ellipse 25% 25% at var(--hologram-x, 50%) var(--hologram-y, 50%),
     #000 0 42%,
     transparent 76%
   );
   mask-image: radial-gradient(
-    circle 25% at var(--hologram-x, 50%) var(--hologram-y, 50%),
+    ellipse 25% 25% at var(--hologram-x, 50%) var(--hologram-y, 50%),
     #000 0 42%,
     transparent 76%
   );
