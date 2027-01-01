@@ -109,8 +109,7 @@
 
 .hologram-portrait__android {
   opacity: 0;
-  filter: saturate(1.06) contrast(1.04) brightness(1.02);
-  mix-blend-mode: screen;
+  filter: saturate(1.12) contrast(1.08) brightness(1.06);
   clip-path: circle(28% at var(--hologram-x, 50%) var(--hologram-y, 50%));
   -webkit-mask-image: radial-gradient(
     ellipse 25% 25% at var(--hologram-x, 50%) var(--hologram-y, 50%),
