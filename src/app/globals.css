@@ -126,7 +126,7 @@
 
 .hologram-portrait:hover .hologram-portrait__android,
 .hologram-portrait[data-touching="true"] .hologram-portrait__android {
-  opacity: 1;
+  opacity: 0.68;
 }
 
 @media (hover: hover) and (pointer: fine) {
