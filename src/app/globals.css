@@ -103,35 +103,8 @@
   transition: box-shadow 300ms ease, border-color 300ms ease;
 }
 
-.hologram-portrait::before,
-.hologram-portrait::after {
-  content: "";
-  position: absolute;
-  z-index: 2;
-  left: var(--hologram-x, 50%);
-  top: var(--hologram-y, 50%);
-  border-radius: 50%;
-  pointer-events: none;
-  opacity: 0;
-  transform: translate(-50%, -50%);
-  transition: left 70ms linear, top 70ms linear, opacity 180ms ease;
-}
-
-.hologram-portrait::before {
-  width: 68%;
-  height: 68%;
-  border: 1px solid rgba(125, 211, 252, 0.72);
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.3), inset 0 0 10px rgba(56, 189, 248, 0.12);
-}
-
-.hologram-portrait::after {
-  width: 78%;
-  height: 78%;
-  border: 1px solid rgba(186, 230, 253, 0.22);
-}
-
 .hologram-portrait__image {
-  transition: opacity 300ms ease;
+  transition: opacity 180ms ease;
 }
 
 .hologram-portrait__android {
@@ -139,26 +112,19 @@
   filter: saturate(1.06) contrast(1.04) brightness(1.02);
   mix-blend-mode: screen;
   -webkit-mask-image: radial-gradient(
-    circle 34% at var(--hologram-x, 50%) var(--hologram-y, 50%),
-    #000 0 46%,
-    transparent 82%
+    circle 25% at var(--hologram-x, 50%) var(--hologram-y, 50%),
+    #000 0 42%,
+    transparent 76%
   );
   mask-image: radial-gradient(
-    circle 34% at var(--hologram-x, 50%) var(--hologram-y, 50%),
-    #000 0 46%,
-    transparent 82%
+    circle 25% at var(--hologram-x, 50%) var(--hologram-y, 50%),
+    #000 0 42%,
+    transparent 76%
   );
 }
 
 .hologram-portrait:hover .hologram-portrait__android,
 .hologram-portrait[data-touching="true"] .hologram-portrait__android {
-  opacity: 1;
-}
-
-.hologram-portrait:hover::before,
-.hologram-portrait:hover::after,
-.hologram-portrait[data-touching="true"]::before,
-.hologram-portrait[data-touching="true"]::after {
   opacity: 1;
 }
 
